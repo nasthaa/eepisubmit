@@ -19,7 +19,10 @@
     $current_page   = basename($_SERVER['PHP_SELF'], '.php');
     $current_dir    = basename(dirname($_SERVER['PHP_SELF']));
 
-    if (!in_array($current_dir, $allowed_pages[$user['role']]) && !in_array($current_page, $allowed_pages[$user['role']])){
+    $role = ucfirst(strtolower($user['role'] ?? ''));
+    $allowed = $allowed_pages[$role] ?? [];
+
+    if (!in_array($current_dir, $allowed) && !in_array($current_page, $allowed)){
         header("HTTP/1.1 403 Forbidden");
         die("You don't have permission to access this page.");
     }

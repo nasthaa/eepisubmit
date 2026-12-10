@@ -257,7 +257,7 @@
                                                     <tr>
                                                         <td><?= $counter++ ?></td>
                                                         <td><?= htmlspecialchars($submission['user_name']) ?></td>
-                                                        <td><?= !empty($submission['notes']) ? htmlspecialchars($submission['notes']) : '<span class="text-muted">No notes</span>' ?></td>
+                                                        <td><?= !empty($submission['note']) ? htmlspecialchars($submission['note']) : '<span class="text-muted">No notes</span>' ?></td>
                                                         <td>
                                                             <?php
                                                                 if (!empty($submission['file_path'])) {
@@ -287,7 +287,7 @@
 
                                                                     // Pastikan tidak ada karakter aneh dalam nama file
                                                                     $safe_file_name = htmlspecialchars($sub_file_name);
-                                                                    $safe_url = '../assignments/uploads/' . rawurlencode($sub_file_name);
+                                                                    $safe_url = '../uploads/' . rawurlencode($sub_file_name);
 
                                                                     echo '<a href="' . $safe_url . '" download class="btn btn-sm btn-outline-dark">
                                                                             <i class="bi ' . $icon_class . ' me-1"></i> ' . $safe_file_name . '

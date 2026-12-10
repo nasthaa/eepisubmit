@@ -87,51 +87,8 @@
 
                                 $defaultImage = '../assets/images/user/avatar.jpg';
                                 $imagePath = (!empty($data['image'])) ? '../uploads/' . $data['image'] : $defaultImage;
-
-                                if($_SERVER['REQUEST_METHOD'] == 'POST'){
-                                    $index      = htmlspecialchars(trim($_POST['index']));
-                                    $name       = htmlspecialchars(trim($_POST['name']));
-                                    $username   = htmlspecialchars(trim($_POST['username']));
-                                    $phone      = htmlspecialchars(trim($_POST['phone']));
-                                    $address    = htmlspecialchars(trim($_POST['address']));
-                                    $country    = htmlspecialchars(trim($_POST['country']));
-                                    $role       = htmlspecialchars(trim($_POST['role']));
-                                    $department = htmlspecialchars(trim($_POST['department']));
-
-                                    // $imageName = $data['image']; // default: pakai gambar lama
-
-                                    if(isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK){
-                                        $uploadDir = 'uploads/';
-                                        $ext = pathinfo($_FILES['image']['name'], PATHINFO_EXTENSION);
-                                        $imageName = uniqid('img_') . '.' . $ext;
-                                        $targetPath = $uploadDir . $imageName;
-
-                                        if(!is_dir($uploadDir)){
-                                            mkdir($uploadDir, 0755, true);
-                                        }
-
-                                        move_uploaded_file($_FILES['image']['tmp_name'], $targetPath);
-                                    }
-
-                                    $sql = "UPDATE user SET 
-                                                name        = '$name', 
-                                                username    = '$username', 
-                                                phone       = '$phone', 
-                                                address     = '$address', 
-                                                country     = '$country',
-                                                department  = '$department',
-                                                image       = '$imageName'
-                                            WHERE id = '$id'";
-                                    
-                                    if(mysqli_query($con, $sql)){
-                                        header("Location: user.php?success=1");
-                                        exit;
-                                    }else{
-                                        echo "<div class='alert alert-danger'>Gagal update data.</div>";
-                                    }
-                                }
                             ?>
-                            <form method="POST" action="user.php" enctype="multipart/form-data">
+                            <form enctype="multipart/form-data">
                                 <div class="row">
                                     <div class="col-md-3 border-right">
                                         <div class="d-flex flex-column align-items-center text-center">

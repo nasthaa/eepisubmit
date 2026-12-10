@@ -25,7 +25,7 @@
         $imageName = $user['image'];
 
         if(isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK){
-            $uploadDir = 'uploads/';
+            $uploadDir = '../uploads/';
             $ext = pathinfo($_FILES['image']['name'], PATHINFO_EXTENSION);
             $imageName = uniqid('img_') . '.' . $ext;
             $targetPath = $uploadDir . $imageName;
@@ -84,7 +84,7 @@
         <link rel="stylesheet" href="../assets/fonts/material.css" >
         <link rel="stylesheet" href="../assets/css/style.css" id="main-style-link" >
         <link rel="stylesheet" href="../assets/css/style-preset.css" >
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../style.css">
     </head>
     <body data-pc-preset="preset-1" data-pc-direction="ltr" data-pc-theme="light">
         <?php 

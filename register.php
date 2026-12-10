@@ -1,12 +1,12 @@
 <?php
-    include 'connection.php';
+    include '../connection.php';
 
     if($_SERVER["REQUEST_METHOD"] == "POST"){
         $name       = $_POST['name'];
         $username   = $_POST['username'];
         $email      = $_POST['email'];
         $password   = $_POST['password'];
-        $role       = 'user';
+        $role       = 'User';
 
         $hashed_password = md5($password);
 

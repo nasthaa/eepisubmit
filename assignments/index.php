@@ -98,16 +98,16 @@
 
                                     $keyword = isset($_GET['keyword']) ? mysqli_real_escape_string($con, $_GET['keyword']) : '';
                                     $sql = "SELECT * FROM assignments";
-
-                                    $sql .= " ORDER BY deadline DESC";
-
+                                    
                                     if (!empty($keyword)) {
                                         $sql .= " WHERE 
-                                            title           LIKE '%$keyword%' OR
-                                            descriptiom     LIKE '%$keyword%' OR
-                                            deadline        LIKE '%$keyword%'";
-                                    }
-
+                                        title           LIKE '%$keyword%' OR
+                                        description     LIKE '%$keyword%' OR
+                                        deadline        LIKE '%$keyword%'";
+                                        }
+                                    
+                                    $sql .= " ORDER BY deadline DESC";
+                                        
                                     $yield = mysqli_query($con, $sql);
                                     $no = 0;
 

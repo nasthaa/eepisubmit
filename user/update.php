@@ -22,8 +22,8 @@
         exit;
     }
 
-    $defaultImage = '../assets/images/user/avatar.jpg';
-    $imagePath = (!empty($data['image'])) ? '../uploads/' . $data['image'] : $defaultImage;
+    $defaultImage    = '../assets/images/user/avatar.jpg';
+    $targetImagePath = (!empty($data['image'])) ? '../uploads/' . $data['image'] : $defaultImage;
 
     if($_SERVER['REQUEST_METHOD'] == 'POST'){
         $index      = htmlspecialchars(trim($_POST['index']));
@@ -148,9 +148,8 @@
                                 <div class="row">
                                     <div class="col-md-3 border-right">
                                         <div class="d-flex flex-column align-items-center text-center">
-                                            <!-- <img class="rounded-circle mt-5" width="200px" src="<?= $imagePath ?>"> -->
                                             <div class="position-relative mt-4">
-                                                <img id="profile-preview" src="<?= $imagePath ?>" class="rounded-circle" width="200" height="200" style="object-fit: cover;">
+                                                <img id="profile-preview" src="<?= $targetImagePath ?>" class="rounded-circle" width="200" height="200" style="object-fit: cover;">
                                                 <label for="image-upload" class="position-absolute bottom-0 end-0 bg-white border border-2 d-flex justify-content-center align-items-center" style="cursor: pointer; width: 40px; height: 40px; border-radius: 50%;">
                                                     <i class="bi bi-pencil-fill" style="font-size: 20px;"></i>
                                                 </label>
@@ -309,16 +308,6 @@
         </footer>
         <script>
             document.addEventListener('DOMContentLoaded', function(){
-                window.addEventListener('DOMContentLoaded', function(){
-                    updateLevelOptions();
-                    updateMajorOptions();
-                    updateClassOptions();
-                    
-                    document.getElementById('level').value = '<?php echo $data["level"]; ?>';
-                    document.getElementById('class').value = '<?php echo $data["class"]; ?>';
-                    document.getElementById('major').value = '<?php echo $data["major"]; ?>';
-                });
-
                 const campusSelect      = document.getElementById('campus');
                 const departmentSelect  = document.getElementById('department');
                 const levelSelect       = document.getElementById('level');
@@ -463,9 +452,11 @@
                 }
 
                 toggleDepartmentVisibility();
-                updateLevelOptions();
+                document.getElementById('level').value = '<?= htmlspecialchars($data["level"] ?? "", ENT_QUOTES) ?>';
                 updateMajorOptions();
                 updateClassOptions();
+                document.getElementById('major').value = '<?= htmlspecialchars($data["major"] ?? "", ENT_QUOTES) ?>';
+                document.getElementById('class').value = '<?= htmlspecialchars($data["class"] ?? "", ENT_QUOTES) ?>';
 
                 campusSelect.addEventListener('change', function(){
                     toggleDepartmentVisibility();

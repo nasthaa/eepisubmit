@@ -7,7 +7,7 @@ if(!isset($_SESSION['user_id'])){
     exit();
 }
 
-if(!isset($_GET['id'])){
+if(!isset($_GET['task_id'])){
     die("Invalid request");
 }
 
